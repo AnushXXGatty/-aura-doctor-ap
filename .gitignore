@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Builds
+dist/
+build/
+out/
+
+# Environment
+.env
+.env.local
+.DS_Store
+
+# User Uploads (Keep these local)
+server/uploads/
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+npm-debug.log
+config/*.json
