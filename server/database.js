@@ -1,20 +1,20 @@
 const mysql = require('mysql2');
 const bcrypt = require('bcryptjs');
 
-// Configuration for XAMPP MySQL
+require('dotenv').config(); // Load environment variables
+
+// Configuration for MySQL (Supports both Local XAMPP & Cloud Aiven)
 const dbConfig = {
-    host: 'localhost',
-    user: 'root',
-    password: '',
-    database: 'aura_health',
-    multipleStatements: true
+    host: process.env.DB_HOST || 'localhost',
+    user: process.env.DB_USER || 'root',
+    password: process.env.DB_PASSWORD !== undefined ? process.env.DB_PASSWORD : '',
+    database: process.env.DB_NAME || 'aura_health',
+    port: process.env.DB_PORT || 3306,
+    multipleStatements: true,
+    ssl: process.env.DB_HOST ? { rejectUnauthorized: false } : undefined // Enable SSL for Cloud (Aiven)
 };
 
-const connection = mysql.createConnection({
-    host: 'localhost',
-    user: 'root',
-    password: ''
-});
+const connection = mysql.createConnection(dbConfig);
 
 function initDb() {
     connection.query('CREATE DATABASE IF NOT EXISTS aura_health', (err) => {
